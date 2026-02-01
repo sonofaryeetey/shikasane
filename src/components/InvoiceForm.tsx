@@ -42,6 +42,9 @@ export default function InvoiceForm() {
             const settings = await getSettings()
             if (settings?.companyLogo) {
                 setCompanyLogo(settings.companyLogo)
+            } else {
+                // Set default Jelogi logo if no custom logo is uploaded
+                setCompanyLogo('/jelogi-logo.png')
             }
             if (settings) {
                 setBankInfo({
