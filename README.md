@@ -20,6 +20,21 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Deployment
+
+### Vercel Deployment (Production)
+
+This app is configured for deployment on Vercel with PostgreSQL.
+
+**Quick Deploy:**
+1. Read [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions
+2. Create a Vercel Postgres database
+3. Push to GitHub - Vercel auto-deploys
+
+**Database:** The app uses PostgreSQL on Vercel (not SQLite).
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for complete setup guide.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
