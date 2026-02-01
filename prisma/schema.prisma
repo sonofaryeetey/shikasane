@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Invoice {
+  id          String     @id @default(cuid())
+  invoiceId   String     @unique // e.g., BSE/25N/000589
+  prefix      String     @default("BSE/25N/")
+  sequence    Int
+  issueDate   DateTime   @default(now())
+  validityDays Int        @default(30)
+  purpose     String
+  status      String     @default("DRAFT") // DRAFT, FINAL
+  grandTotal  Float      @default(0)
+  
+  clientId    String
+  client      Client     @relation(fields: [clientId], references: [id])
+  
+  items       LineItem[]
+  
+  bankInfoId  String?
+  bankInfo    BankInfo?  @relation(fields: [bankInfoId], references: [id])
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Client {
+  id          String    @id @default(cuid())
+  name        String
+  address     String?
+  phone       String?
+  invoices    Invoice[]
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model LineItem {
+  id          String   @id @default(cuid())
+  description String
+  quantity    Float
+  unitPrice   Float
+  total       Float
+  
+  invoiceId   String
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+model BankInfo {
+  id            String    @id @default(cuid())
+  bankName      String
+  branch        String?
+  accountName   String
+  accountNumber String
+  invoices      Invoice[]
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Settings {
+  id              String   @id @default("global")
+  companyName     String   @default("jelogi")
+  companyLogo     String?  // Base64 string for simplicity in MVP
+  
+  // Bank account details for invoice footer
+  bankName        String   @default("Access Bank")
+  accountName     String   @default("Jelogi")
+  accountNumber   String   @default("153030202157")
+  branch          String?
+  
+  updatedAt       DateTime @updatedAt
+}
